@@ -13,7 +13,6 @@ import my.celium.org.colorednetherportals.ColoredNetherPortalsMod;
 import my.celium.org.colorednetherportals.data.PortalPainter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.LevelLoadingScreen;
-import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.client.renderer.texture.SpriteContents;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.resources.Identifier;
@@ -91,8 +90,8 @@ final class PortalOverlayTint {
 
     /** Finds our sprite's frame textures; again after every resource reload. Returns whether they are known. */
     private static boolean locate(Minecraft minecraft) throws ReflectiveOperationException, IOException {
-        AbstractTexture texture = minecraft.getTextureManager().getTexture(TextureAtlas.LOCATION_BLOCKS);
-        if (!(texture instanceof TextureAtlas atlas)) {
+        TextureAtlas atlas = AtlasCompat.blocks(minecraft);
+        if (atlas == null) {
             return false;
         }
         List<?> states = (List<?>) field(TextureAtlas.class, "animatedTexturesStates").get(atlas);

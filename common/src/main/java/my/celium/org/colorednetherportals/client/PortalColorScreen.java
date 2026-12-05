@@ -1,5 +1,6 @@
 package my.celium.org.colorednetherportals.client;
 
+import my.celium.org.colorednetherportals.compat.ClientCompat;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -17,9 +18,10 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
+import my.celium.org.colorednetherportals.compat.CompatScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import my.celium.org.colorednetherportals.compat.Pipelines;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -35,7 +37,7 @@ import net.minecraft.util.Util;
  * picker and hex field, and the speed of animated styles. Apply sends it to
  * the server (or saves it locally on servers without the mod). Client only.
  */
-public final class PortalColorScreen extends Screen {
+public final class PortalColorScreen extends CompatScreen {
     static final int TITLE_BAR = 20;
     static final int FOOTER = 28;
     static final int PREVIEW_W = 104;
@@ -323,7 +325,7 @@ public final class PortalColorScreen extends Screen {
                 setActiveColor(rgb, true);
             }
         });
-        hex.visible = style.mode().colors > 0;
+        ClientCompat.setVisible(hex, style.mode().colors > 0);
         addRenderableWidget(hex);
 
         int y = py() + panelH() - FOOTER + (FOOTER - FlatButton.HEIGHT) / 2;
@@ -451,7 +453,7 @@ public final class PortalColorScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor gfx, int mouseX, int mouseY, float a) {
+    protected void extract(GuiGraphicsExtractor gfx, int mouseX, int mouseY, float a) {
         int px = px();
         int py = py();
         int pw = panelW();
@@ -472,7 +474,7 @@ public final class PortalColorScreen extends Screen {
         if (applyButton != null) {
             applyButton.active = changed();
         }
-        super.extractRenderState(gfx, mouseX, mouseY, a);
+        extractWidgets(gfx, mouseX, mouseY, a);
         renderPreview(gfx, mouseX, mouseY);
         renderTiles(gfx, mouseX, mouseY);
         if (style.mode().colors > 0) {
@@ -501,8 +503,8 @@ public final class PortalColorScreen extends Screen {
         if (hex == null) {
             return;
         }
-        hex.visible = style.mode().colors > 0;
-        if (!hex.visible) {
+        ClientCompat.setVisible(hex, style.mode().colors > 0);
+        if (!ClientCompat.isVisible(hex)) {
             return;
         }
         Rect box = new Rect(x0() + font.width(tr("hex")) + 5, hexRowY(), 60, ROW_H);
@@ -606,7 +608,7 @@ public final class PortalColorScreen extends Screen {
                 int y0 = y + (n - 1 - cy) * size / n;
                 int y1 = y + (n - cy) * size / n;
                 if (x1 > x0 && y1 > y0) {
-                    gfx.blit(RenderPipelines.GUI_TEXTURED, SWIRL_TEXTURE, x0, y0, cu * step,
+                    gfx.blit(Pipelines.TEXTURED, SWIRL_TEXTURE, x0, y0, cu * step,
                             frameV + (n - 1 - cy) * step, x1 - x0, y1 - y0, step, step, 16, FRAMES * 16,
                             0xFF000000 | PortalPainter.swirlTint(cells[cy * n + cu]));
                 }
@@ -617,7 +619,7 @@ public final class PortalColorScreen extends Screen {
     /** One 16x16 frame starting at {@code v} of a 16 px wide sheet {@code sheetH} tall, drawn {@code size} px wide. */
     private static void sheet(GuiGraphicsExtractor gfx, Identifier texture, int x, int y, int size, int v, int sheetH,
             int color) {
-        gfx.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, 0f, v, size, size, 16, 16, 16, sheetH, color);
+        gfx.blit(Pipelines.TEXTURED, texture, x, y, 0f, v, size, size, 16, 16, 16, sheetH, color);
     }
 
     // ------------------------------------------------------------ style tiles

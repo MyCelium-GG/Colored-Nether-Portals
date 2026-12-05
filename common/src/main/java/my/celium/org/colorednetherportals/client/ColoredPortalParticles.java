@@ -57,7 +57,7 @@ final class ColoredPortalParticles implements ParticleProvider<SimpleParticleTyp
         }
         try {
             // Vanilla keys providers by registry number; Forge and NeoForge patch it to a map by id.
-            Object providers = resources(minecraft.particleEngine).getProviders();
+            Object providers = ParticleCompat.providers(resources(minecraft.particleEngine));
             if (providers instanceof Int2ObjectMap<?> byNumber) {
                 Int2ObjectMap<ParticleProvider<?>> map = (Int2ObjectMap<ParticleProvider<?>>) byNumber;
                 int key = BuiltInRegistries.PARTICLE_TYPE.getId(ParticleTypes.PORTAL);
@@ -67,7 +67,7 @@ final class ColoredPortalParticles implements ParticleProvider<SimpleParticleTyp
                 }
             } else if (providers instanceof java.util.Map<?, ?> byId) {
                 java.util.Map<Object, ParticleProvider<?>> map = (java.util.Map<Object, ParticleProvider<?>>) byId;
-                Object key = BuiltInRegistries.PARTICLE_TYPE.getKey(ParticleTypes.PORTAL);
+                Object key = ParticleCompat.portalKey();
                 ParticleProvider<?> current = map.get(key);
                 if (current != null && !(current instanceof ColoredPortalParticles)) {
                     map.put(key, new ColoredPortalParticles((ParticleProvider<SimpleParticleType>) current));

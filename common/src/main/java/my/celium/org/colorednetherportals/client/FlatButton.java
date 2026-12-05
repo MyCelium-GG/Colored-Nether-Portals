@@ -4,7 +4,7 @@ import my.celium.org.client.MycelTheme;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.AbstractButton;
+import my.celium.org.colorednetherportals.compat.CompatButton;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.network.chat.Component;
@@ -14,7 +14,7 @@ import net.minecraft.network.chat.Component;
  * vanilla's bevelled sprite. The primary one (Join) is red. Keyboard focus
  * and narration work like any vanilla button. Client only.
  */
-final class FlatButton extends AbstractButton {
+final class FlatButton extends CompatButton {
     static final int HEIGHT = 18;
     private static final int PAD = 8;
 
@@ -38,12 +38,12 @@ final class FlatButton extends AbstractButton {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor gfx, int mouseX, int mouseY, float a) {
+    protected void extractButton(GuiGraphicsExtractor gfx, int mouseX, int mouseY, float a) {
         int x0 = getX();
         int y0 = getY();
         int x1 = x0 + getWidth();
         int y1 = y0 + getHeight();
-        boolean hot = active && isHoveredOrFocused();
+        boolean hot = active && highlighted();
         int fill;
         int edge;
         int text;
