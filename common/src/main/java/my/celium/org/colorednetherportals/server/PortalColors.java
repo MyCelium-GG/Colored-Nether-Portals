@@ -140,12 +140,35 @@ public final class PortalColors {
     }
 
     /** A player picked a style in the color menu. */
+    /** Server tick of each player's last accepted change: the menu sends one per Apply click. */
+    private static final java.util.Map<java.util.UUID, Integer> LAST_CHANGE = new java.util.HashMap<>();
+    /** Ticks between two changes from one player; each change is saved to disk and sent to everyone. */
+    private static final int CHANGE_COOLDOWN = 4;
+
+    /** False when this player sent a change less than {@link #CHANGE_COOLDOWN} ticks ago (a modified client spamming). */
+    private static boolean acceptChange(ServerPlayer player) {
+        int now = player.level().getServer().getTickCount();
+        Integer last = LAST_CHANGE.get(player.getUUID());
+        if (last != null && now - last >= 0 && now - last < CHANGE_COOLDOWN) {
+            return false;
+        }
+        LAST_CHANGE.put(player.getUUID(), now);
+        if (LAST_CHANGE.size() > 256) {
+            LAST_CHANGE.values().removeIf(tick -> now - tick > 200);
+        }
+        return true;
+    }
+
     public static void onSetPortal(SetPortalPacket packet, ServerPlayer player) {
         if (player == null || server == null) {
             return;
         }
         if (!ColoredNetherPortalsMod.isModEnabled()) {
             player.sendSystemMessage(VOICE.fail(ColoredNetherPortalsMod.LANG.get(player, "server.off")));
+            return;
+        }
+        if (!acceptChange(player)) {
+            ColoredNetherPortalsMod.debug("Ignored a color change from {}: too fast", player.getName().getString());
             return;
         }
         PortalStyle style = packet.style();

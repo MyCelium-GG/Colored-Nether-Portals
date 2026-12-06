@@ -5,6 +5,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 It runs on Minecraft 26.3, 26.2 and 26.1 (Fabric + Forge + NeoForge, Java 25) and requires
 [Mycel](https://github.com/MyCelium-GG/MyCel-Lib) (`my.celium.org`).
 
+## [Unreleased]
+
+### Fixed
+- The server accepts at most one portal color change per player every 0.2 seconds. Each change is saved and sent to every player, so a modified client sending them nonstop could lag the server.
+
 ## [1.1.0] - 2026-11-19
 
 ### Added
