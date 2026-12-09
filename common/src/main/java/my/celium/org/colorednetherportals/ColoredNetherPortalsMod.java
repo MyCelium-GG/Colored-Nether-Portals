@@ -31,7 +31,7 @@ public final class ColoredNetherPortalsMod {
     /** Server messages in each player's language (assets/colorednetherportals/lang). */
     public static final ModLang LANG = ModLang.of("colorednetherportals", ColoredNetherPortalsMod.class);
 
-    public static final ModMetadata META = ModMetadata.builder(ID, "Colored Nether Portals", "1.2.0")
+    public static final ModMetadata META = ModMetadata.builder(ID, "Colored Nether Portals", "1.2.1")
             .author("MyCelium")
             .website("https://www.curseforge.com/minecraft/mc-mods/colored-nether-portals")
             .updateUrl("https://wiki.mycelium-gg.org/updates/colorednetherportals.json")
