@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/MyCelium-GG/Colored-Nether-Portals/a9b14da4f8a9/docs/img/banners/header.svg" alt="Colored Nether Portals" width="100%">
-</p>
+![Colored Nether Portals](docs/img/page/title.png)
 
 <p align="center">
   <a href="https://www.curseforge.com/minecraft/mc-mods/colored-nether-portal"><img src="https://img.shields.io/curseforge/dt/1765995?style=flat-square&logo=curseforge&logoColor=white&label=downloads&color=F16436" alt="CurseForge downloads"></a>
@@ -13,20 +11,73 @@
   <a href="https://github.com/MyCelium-GG/Colored-Nether-Portals/blob/main/LICENSE"><img src="https://img.shields.io/github/license/MyCelium-GG/Colored-Nether-Portals?style=flat-square&color=F2C14E" alt="License"></a>
 </p>
 
-<a href="https://www.curseforge.com/minecraft/mc-mods/mycel"><img src="https://raw.githubusercontent.com/MyCelium-GG/Colored-Nether-Portals/51a1b9e2007d/docs/img/banners/mycel-required.svg" alt="Mycel is required: this mod needs the Mycel library to run. Install Mycel next to it, for the same Minecraft version and loader. Download it from CurseForge." width="100%"></a>
+<p align="center">
+  <a href="https://wiki.mycelium-gg.org/colorednetherportals/"><img src="docs/img/page/b-wiki.png" alt="Wiki" height="45"></a>
+  <a href="https://www.curseforge.com/minecraft/mc-mods/mycel"><img src="docs/img/page/b-mycel.png" alt="Get Mycel" height="45"></a>
+</p>
 
-![About the mod](https://raw.githubusercontent.com/MyCelium-GG/Colored-Nether-Portals/a9b14da4f8a9/docs/img/banners/about-the-mod.svg)
+![Two Nether portals colored with gradients, with particles in matching colors](docs/img/page/gradients.png)
 
-<img src="https://raw.githubusercontent.com/MyCelium-GG/Colored-Nether-Portals/main/docs/img/banners/about.svg" alt="Colored Nether Portals Sneak and right-click a portal with an empty hand to open a color menu: solid colors from the 16 dyes or any custom color, gradients through up to 16 colors, rainbows, color cycles and pulses, with a live preview. Or just right-click a portal with a dye. Gradients fade smoothly across the whole portal, the floating particles and the swirl over your screen while you travel take the portal's color too. On a server with the mod, colors are saved with the world and every player with the mod sees them. On a server without it, they are kept on your computer and only you see them. Vanilla players see the usual purple. In 11 languages: English, German, Spanish, French, Dutch, Brazilian Portuguese, Russian, Polish, Italian, Japanese and Simplified Chinese." width="100%">
+![What it does](docs/img/page/h-what-it-does.png)
 
-![Config](https://raw.githubusercontent.com/MyCelium-GG/Colored-Nether-Portals/a9b14da4f8a9/docs/img/banners/config.svg)
+Every Nether portal is the same purple. With this mod you give each one its own color: blue for your ice base, red for the fortress, or a rainbow for the spawn. That looks good, and you can tell your portals apart at a glance.
 
-<img src="https://raw.githubusercontent.com/MyCelium-GG/Colored-Nether-Portals/a9b14da4f8a9/docs/img/banners/config-table.svg" alt="Config table: enabled, true, both, Whether the mod does anything at all; allowAnimated, true, server, Allow rainbow, color cycle and pulse portals; dyeColoring, true, server, Right-clicking a portal with a dye colors it; consumeDye, true, server, Coloring with a dye uses it up (not in creative); debug, false, both, Log color changes and syncing" width="100%">
+![How to color a portal](docs/img/page/h-how-to-color-a-portal.png)
 
-![How it works](https://raw.githubusercontent.com/MyCelium-GG/Colored-Nether-Portals/a9b14da4f8a9/docs/img/banners/how-it-works.svg)
+Right-click the portal with any dye, and it takes that color. For everything else, sneak and right-click it with an empty hand. That opens the color menu.
 
-<img src="https://raw.githubusercontent.com/MyCelium-GG/Colored-Nether-Portals/a9b14da4f8a9/docs/img/banners/how-it-works-box.svg" alt="The portal model has two layers on one plane: vanilla's texture and a grey swirl split into 4x4 cells. Block tints show exactly one layer per block, each cell in its own color. The swirl (scripts/make_portal_texture.py) is drawn from math, not copied from Minecraft. Particles are colored by wrapping the portal particle provider; the screen effect by rewriting the frames of the model's particle tex" width="100%">
+In the menu you can use the 16 dyes, 8 extra colors, a color picker or a hex code.
 
-![Anonymous stats](https://raw.githubusercontent.com/MyCelium-GG/Colored-Nether-Portals/a9b14da4f8a9/docs/img/banners/anonymous-stats.svg)
+![Styles](docs/img/page/h-styles.png)
 
-<img src="https://raw.githubusercontent.com/MyCelium-GG/Colored-Nether-Portals/a9b14da4f8a9/docs/img/banners/anonymous-stats-box.svg" alt="Colored Nether Portals sends anonymous stats (how many portals get colored, in which modes and with which dyes, and errors in its own code) to its FastStats project through Mycel. It follows Mycel's choice exactly: the one-time screen in your own game, shareStats / shareErrors in config/mycel.json on servers." width="100%">
+- **Solid**: one color
+- **Gradient**: 2 to 16 colors that fade from the bottom to the top
+- **Rainbow**: all colors at once
+- **Cycle**: the portal slowly changes through all colors
+- **Pulse**: it fades between your colors and back
+
+The moving ones have three speeds. The particles and the swirl on your screen while you travel match the color.
+
+![On servers](docs/img/page/h-on-servers.png)
+
+Colors are saved with the world, and every player with the mod sees them. Players without it can join as usual and see normal purple portals. On a server without the mod you can still color portals, but only you see it.
+
+![How to install](docs/img/page/h-how-to-install.png)
+
+Put Colored Nether Portals and Mycel, the small library all our mods use, into your mods folder. On Fabric you also need Fabric API. To share your colors on a server, install it there and in your own game.
+
+- **Minecraft**: 26.1 to 26.4
+- **Loaders**: Fabric, Forge and NeoForge
+- **Java**: 25
+- **Languages**: English, German, Spanish, French, Dutch, Brazilian Portuguese, Russian, Polish, Italian, Japanese, Simplified Chinese
+
+![Settings](docs/img/page/h-settings.png)
+
+The settings are in `config/colorednetherportals.json`. You can also change them in game: from the mod list, on Fabric with Mod Menu, or with `/mycel set colorednetherportals`.
+
+| Key | Default | What it does |
+| --- | --- | --- |
+| `enabled` | `true` | Whether the mod does anything at all. |
+| `allowAnimated` | `true` | Allow rainbow, color cycle and pulse portals. |
+| `dyeColoring` | `true` | Right-clicking a portal with a dye colors it. |
+| `consumeDye` | `true` | Coloring with a dye uses it up (never in creative). |
+| `debug` | `false` | Log color changes and syncing to the game log. |
+
+![Anonymous stats](docs/img/page/h-anonymous-stats.png)
+
+Colored Nether Portals can send anonymous stats and errors in its own code. In your own game a screen asks you first, and nothing is sent before you agree. On servers it is on unless the owner sets `shareStats` and `shareErrors` to `false` in `config/mycel.json`. Nothing is sent on the very first start. [What is sent](https://wiki.mycelium-gg.org/privacy#stats-colorednetherportals)
+
+Every detail is on the wiki.
+
+<p align="center">
+  <a href="https://wiki.mycelium-gg.org/colorednetherportals/"><img src="docs/img/page/b-wiki.png" alt="Wiki" height="45"></a>
+  <a href="https://www.curseforge.com/minecraft/mc-mods/mycel"><img src="docs/img/page/b-mycel.png" alt="Get Mycel" height="45"></a>
+</p>
+
+![More from MyCelium](docs/img/page/h-more-from-mycelium.png)
+
+<p align="center">
+  <a href="https://www.curseforge.com/minecraft/mc-mods/more-beacon-colors"><img src="docs/img/page/b-more-beacon-colors.png" alt="More Beacon Colors" height="45"></a>
+  <a href="https://www.curseforge.com/minecraft/mc-mods/better-pets"><img src="docs/img/page/b-better-pets.png" alt="Better Pets" height="45"></a>
+  <a href="https://www.curseforge.com/minecraft/mc-mods/better-armorstands"><img src="docs/img/page/b-better-armorstands.png" alt="Better Armorstands" height="45"></a>
+</p>
