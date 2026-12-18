@@ -9,7 +9,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.ConfigScreenHandler;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
@@ -22,7 +21,7 @@ import net.minecraftforge.fml.loading.FMLEnvironment;
  */
 @Mod(ColoredNetherPortalsMod.ID)
 public final class ColoredNetherPortalsForge {
-    public ColoredNetherPortalsForge(@SuppressWarnings("unused") FMLJavaModLoadingContext context) {
+    public ColoredNetherPortalsForge(FMLJavaModLoadingContext context) {
         if (!net.minecraftforge.fml.ModList.isLoaded("mycel")) {
             my.celium.org.colorednetherportals.MissingMycel.logOnce();
             net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent.BUS.addListener(event -> {
@@ -36,7 +35,7 @@ public final class ColoredNetherPortalsForge {
         ColoredNetherPortalsMod.init();
         PlayerInteractEvent.RightClickBlock.BUS.addListener(ColoredNetherPortalsForge::onRightClickBlock);
         if (FMLEnvironment.dist == Dist.CLIENT) {
-            ModLoadingContext.get().registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class,
+            context.registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class,
                     () -> new ConfigScreenHandler.ConfigScreenFactory(
                             (Minecraft minecraft, Screen parent) -> ClientHooks.createConfigScreen(parent,
                                     ColoredNetherPortalsMod.ID)));
